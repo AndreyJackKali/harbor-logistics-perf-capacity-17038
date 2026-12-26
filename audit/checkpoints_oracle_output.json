@@ -1,0 +1,110 @@
+{
+  "ran_at": "2026-12-26T01:31:32.724883+00:00",
+  "dag_valid": true,
+  "topological_order": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "passed": 6,
+  "total": 6,
+  "overall_pass": true,
+  "results": [
+    {
+      "id": "M1",
+      "name": "Set-Based Reads, Composite Indexes & In-Place WAL Migration",
+      "depends_on": [],
+      "checkpoint": "milestones/checkpoints/check_m1.py",
+      "started_at": "2026-12-26T01:31:32.161042+00:00",
+      "finished_at": "2026-12-26T01:31:32.264721+00:00",
+      "elapsed_sec": 0.104,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "{\"milestone\": \"M1\", \"passed\": true, \"statements_per_batch\": [2, 2]}",
+      "stderr": ""
+    },
+    {
+      "id": "M2",
+      "name": "Spatio-Temporal Index for Greedy Matching",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m2.py",
+      "started_at": "2026-12-26T01:31:32.264775+00:00",
+      "finished_at": "2026-12-26T01:31:32.361578+00:00",
+      "elapsed_sec": 0.097,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "{\"assigned\": 278, \"comparisons\": 1518, \"milestone\": \"M2\", \"naive_pairs\": 160000, \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "id": "M3",
+      "name": "Atomic Dock-Bay Allocation Under Hot-Hub Contention",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m3.py",
+      "started_at": "2026-12-26T01:31:32.361630+00:00",
+      "finished_at": "2026-12-26T01:31:32.463438+00:00",
+      "elapsed_sec": 0.102,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "{\"milestone\": \"M3\", \"outcomes\": {\"FULL\": 30, \"RESERVED\": 10}, \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "id": "M4",
+      "name": "Byte-Bounded LRU+TTL Cache with Single Flight",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m4.py",
+      "started_at": "2026-12-26T01:31:32.463486+00:00",
+      "finished_at": "2026-12-26T01:31:32.516021+00:00",
+      "elapsed_sec": 0.053,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "{\"loads_for_six_callers\": 1, \"milestone\": \"M4\", \"passed\": true, \"retained_bytes\": 8000}",
+      "stderr": ""
+    },
+    {
+      "id": "M5",
+      "name": "Chunked Idempotent Manifest Import",
+      "depends_on": [
+        "M1",
+        "M3"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m5.py",
+      "started_at": "2026-12-26T01:31:32.516063+00:00",
+      "finished_at": "2026-12-26T01:31:32.611255+00:00",
+      "elapsed_sec": 0.095,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "{\"commits_per_100_rows\": 4, \"milestone\": \"M5\", \"passed\": true}",
+      "stderr": ""
+    },
+    {
+      "id": "M6",
+      "name": "Priority Admission Control & Unified Capacity Budget",
+      "depends_on": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m6.py",
+      "started_at": "2026-12-26T01:31:32.611316+00:00",
+      "finished_at": "2026-12-26T01:31:32.724856+00:00",
+      "elapsed_sec": 0.114,
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "{\"completed\": 225, \"express_sla_pct\": 100.0, \"milestone\": \"M6\", \"passed\": true, \"shed\": 315}",
+      "stderr": ""
+    }
+  ]
+}

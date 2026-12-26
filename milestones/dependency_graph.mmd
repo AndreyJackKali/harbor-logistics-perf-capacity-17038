@@ -1,0 +1,18 @@
+flowchart TD
+    M1["M1: Set-Based Reads, Composite Indexes, WAL Migration<br/>(db.py, repository.py)"]
+    M2["M2: Spatio-Temporal Matching Index<br/>(matcher.py)"]
+    M3["M3: Atomic Dock-Bay Allocation<br/>(allocator.py)"]
+    M4["M4: Byte-Bounded LRU+TTL Single-Flight Cache<br/>(cache.py)"]
+    M5["M5: Chunked Idempotent Import<br/>(importer.py)"]
+    M6["M6: Admission Control & CapacityReport<br/>(capacity.py, engine.py, cli.py)"]
+
+    M1 -->|"batch order and id order decide ties"| M2
+    M1 -->|"WAL + busy timeout"| M3
+    M1 -->|"lane loads cost SQL budget"| M4
+    M1 -->|"unique key + short write transactions"| M5
+    M3 -->|"dock writers interleave between chunks"| M5
+    M1 -->|"selects / commits"| M6
+    M2 -->|"comparisons; bays needed per hub"| M6
+    M3 -->|"FULL -> deferred; lock errors"| M6
+    M4 -->|"peak bytes; tariff invalidation"| M6
+    M5 -->|"one chunk per tick"| M6

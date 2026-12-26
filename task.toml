@@ -1,0 +1,45 @@
+version = "1.0"
+
+[metadata]
+task_id = "fleetscale-logistics-perf-capacity-08025"
+title = "FleetScale Logistics Sorting & Route Matching: Performance and Capacity Engineering"
+domain = "logistics-dispatch"
+task_type = "performance-and-capacity-engineering"
+difficulty = "expert"
+category = "backend"
+tags = [
+  "logistics-dispatch",
+  "performance-engineering",
+  "capacity-planning",
+  "n-plus-one",
+  "spatial-index",
+  "lock-contention",
+  "bounded-cache",
+  "bulk-import",
+  "admission-control",
+  "sqlite"
+]
+estimated_human_hours = 10.0
+author = "VeridianLabs"
+license = "Apache-2.0"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+gpus = 0

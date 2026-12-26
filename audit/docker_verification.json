@@ -1,0 +1,28 @@
+{
+  "image": "fleetscale-harbor:v1",
+  "network_mode": "none",
+  "started_at": "2026-12-26T01:34:02Z",
+  "finished_at": "2026-12-26T01:34:36Z",
+  "overall_pass": true,
+  "nop": {
+    "docker_exit_code": 0,
+    "reward": "0",
+    "expected_reward": "0",
+    "passed": true,
+    "log_tail": "__\n\nbox = PosixPath('/dev/shm/fleet-jj01x768')\n\n    def test_m6_cli_end_to_end(box):\n        path = build_v1(box / \"cli.db\", hubs=12, vehicles=150, parcels=60, seed=6)\n        code, out = cli(\"migrate\", \"--db\", path)\n>       assert code == 0 and out[\"migrated\"] is True and out[\"schema_version\"] == 2\nE       assert (2 == 0)\n\n/tests/test_outputs.py:1287: AssertionError\n=========================== short test summary info ============================\nFAILED ::test_m1_migrate_upgrades_v1_database_in_place - ImportError: cannot ...\nFAILED ::test_m1_init_db_and_engine_upgrade_automatically - assert 0 == 2\nFAILED ::test_m1_dispatch_batch_query_count_is_constant - AssertionError: [31...\nFAILED ::test_m1_dispatch_batch_is_equivalent[None-5000] - assert 2969 <= 3\nFAILED ::test_m1_dispatch_batch_is_equivalent[None-37] - assert 220 <= 3\nFAILED ::test_m1_dispatch_batch_is_equivalent[ids2-500] - assert 396 <= 3\nFAILED ::test_m1_dispatch_batch_is_equivalent[ids3-500] - assert 773 <= 3\nFAILED ::test_m1_dispatch_batch_is_equivalent[ids4-10] - assert 59 <= 3\nFAILED ::test_m1_fleet_and_summary_reads - assert 201 <= 2\nFAILED ::test_m1_query_plans_use_indexes - AssertionError: SCAN parcels <- SE...\nFAILED ::test_m1_work_is_independent_of_other_warehouses - AssertionError: [5...\nFAILED ::test_m2_comparison_budget_and_scaling - AssertionError: (600, 360000)\nFAILED ::test_m2_cpu_speedup_over_nested_loop - AssertionError: optimised=0.4...\nFAILED ::test_m3_hot_hub_storm_has_no_errors_and_no_oversubscription - Assert...\nFAILED ::test_m3_last_bay_race_is_decided_atomically - AssertionError: [Broke...\nFAILED ::test_m3_plan_runs_without_any_lock - AssertionError: assert ['RESERV...\nFAILED ::test_m3_reference_is_idempotent - sqlite3.IntegrityError: UNIQUE con...\nFAILED ::test_m3_concurrent_same_reference - AssertionError: [OperationalErro...\nFAILED ::test_m3_lock_waits_are_survived_and_bounded - sqlite3.OperationalErr...\nFAILED ::test_m4_memory_stays_bounded - AssertionError: peak=26316337\nFAILED ::test_m4_lru_order_and_entry_bound - assert 4 == 3\nFAILED ::test_m4_byte_bound_and_oversize_values - KeyError: 'oversize'\nFAILED ::test_m4_ttl_is_absolute - KeyError: 'expirations'\nFAILED ::test_m4_stampede_is_coalesced - AssertionError: assert (['cold', 'co...\nFAILED ::test_m4_loader_errors_reach_every_waiter_and_are_not_cached - Assert...\nFAILED ::test_m4_invalidation_beats_inflight_load[invalidate] - AttributeErro...\nFAILED ::test_m4_invalidation_beats_inflight_load[invalidate_where] - Attribu...\nFAILED ::test_m4_tariff_publication_invalidates_exactly_the_affected_lanes - ...\nFAILED ::test_m5_commits_and_rollup_writes_are_bounded - assert (2100 == 6)\nFAILED ::test_m5_replay_is_idempotent - sqlite3.IntegrityError: UNIQUE constr...\nFAILED ::test_m5_upserts_equal_sequential_semantics - sqlite3.IntegrityError:...\nFAILED ::test_m5_bad_record_rejects_only_its_chunk - fleetscale.models.Valida...\nFAILED ::test_m5_streams_and_lets_dock_writers_interleave - AssertionError: a...\nFAILED ::test_m5_database_error_rolls_back_the_open_chunk - assert ([(15,)] =...\nFAILED ::test_m5_cpu_throughput - AssertionError: chunked=0.293s row-by-row=0...\nFAILED ::test_m6_token_bucket_is_exact_and_prioritised - AssertionError: asse...\nFAILED ::test_m6_warehouse_slots_protect_express_and_shed_costs_nothing - Ass...\nFAILED ::test_m6_admission_is_thread_safe - assert 1600 == 500\nFAILED ::test_m6_overload_protects_express_and_sheds_standard - assert (30 >=...\nFAILED ::test_m6_shed_requests_are_structured_and_never_imported - KeyError: ...\nFAILED ::test_m6_report_unifies_every_subsystem - KeyError: 'importer'\nFAILED ::test_m6_priority_order_and_sla_accounting - AttributeError: 'dict' o...\nFAILED ::test_m6_budget_violations_are_reported_in_order - AttributeError: 'D...\nFAILED ::test_m6_dispatch_wave_is_equivalent_and_cheap - KeyError: 'loads'\nFAILED ::test_m6_concurrent_quotes_share_one_lane_load - KeyError: 'loads'\nFAILED ::test_m6_cli_end_to_end - assert (2 == 0)\n46 failed, 21 passed in 14.24s\n"
+  },
+  "oracle_run_1": {
+    "docker_exit_code": 0,
+    "reward": "1",
+    "expected_reward": "1",
+    "passed": true,
+    "log_tail": "{\"indexes\": [\"ix_bays_wh_status\", \"ix_parcels_status_wh_due\", \"ix_tariffs_lane\", \"ix_vehicles_status_end\", \"ix_vehicles_wh_status\"], \"migrated\": true, \"schema_version\": 2}\nFleetScale optimisation applied.\n...................................................................      [100%]\n67 passed in 7.13s\n"
+  },
+  "oracle_run_2_determinism": {
+    "docker_exit_code": 0,
+    "reward": "1",
+    "expected_reward": "1",
+    "passed": true,
+    "log_tail": "{\"indexes\": [\"ix_bays_wh_status\", \"ix_parcels_status_wh_due\", \"ix_tariffs_lane\", \"ix_vehicles_status_end\", \"ix_vehicles_wh_status\"], \"migrated\": true, \"schema_version\": 2}\nFleetScale optimisation applied.\n...................................................................      [100%]\n67 passed in 7.63s\n"
+  }
+}

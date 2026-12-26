@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-12-26T01:31:31.921926+00:00",
+  "test_cmd": "HARBOR_APP_DIR=$PWD/environment/app PYTHONPATH=$PWD/environment/app pytest -x -q -p no:cacheprovider environment/app/tests_legacy tests/test_outputs.py",
+  "total_mutants": 24,
+  "killed": 24,
+  "survived": 0,
+  "invalid": 0,
+  "kill_rate": 1.0,
+  "min_kill_rate": 0.95,
+  "overall_pass": true,
+  "results": [
+    {
+      "id": "MUT-01",
+      "milestone": "M1",
+      "file": "environment/app/fleetscale/db.py",
+      "description": "Omit the tariff lane index (correlated lookups degrade to full scans)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E               AssertionError: SCAN t <-",
+      "elapsed_sec": 1.595
+    },
+    {
+      "id": "MUT-02",
+      "milestone": "M1",
+      "file": "environment/app/fleetscale/db.py",
+      "description": "Keep the rollback journal instead of WAL",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert 'delete' == 'wal'",
+      "elapsed_sec": 1.792
+    },
+    {
+      "id": "MUT-03",
+      "milestone": "M1",
+      "file": "environment/app/fleetscale/repository.py",
+      "description": "Pick the oldest id among tariff versions with the same effective minute",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert [{'dest_regio...13, ...}, ...] == [{'dest_regio...13, ...}, ...]",
+      "elapsed_sec": 1.464
+    },
+    {
+      "id": "MUT-04",
+      "milestone": "M1",
+      "file": "environment/app/fleetscale/repository.py",
+      "description": "Inner join drops parcels whose destination warehouse is missing",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E           AssertionError: assert 58 == 60",
+      "elapsed_sec": 1.614
+    },
+    {
+      "id": "MUT-05",
+      "milestone": "M2",
+      "file": "environment/app/fleetscale/matcher.py",
+      "description": "Skip the western neighbour cells of the spatial grid",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert ([(49, 'V0001...67, 138, ...]) == ([(49, 'V0001...67, 138, ...])",
+      "elapsed_sec": 1.781
+    },
+    {
+      "id": "MUT-06",
+      "milestone": "M2",
+      "file": "environment/app/fleetscale/matcher.py",
+      "description": "Miss vehicles whose shift starts in the parcel's last time slot",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert ([(49, 'V0001...67, 138, ...]) == ([(49, 'V0001...67, 138, ...])",
+      "elapsed_sec": 2.888
+    },
+    {
+      "id": "MUT-07",
+      "milestone": "M2",
+      "file": "environment/app/fleetscale/matcher.py",
+      "description": "Collapse the time index so only spatial pruning remains",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E           AssertionError: (600, 16687)",
+      "elapsed_sec": 1.842
+    },
+    {
+      "id": "MUT-08",
+      "milestone": "M2",
+      "file": "environment/app/fleetscale/matcher.py",
+      "description": "Drop distance from the tie-break order",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert ([(164, 'V000...22, 134, ...]) == ([(164, 'V000...22, 134, ...])",
+      "elapsed_sec": 1.685
+    },
+    {
+      "id": "MUT-09",
+      "milestone": "M3",
+      "file": "environment/app/fleetscale/allocator.py",
+      "description": "Conditional claim allows one bay beyond physical capacity",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert Counter({'FUL...ESERVED': 21}) == {'FULL': 52, 'RESERVED': 20}",
+      "elapsed_sec": 2.252
+    },
+    {
+      "id": "MUT-10",
+      "milestone": "M3",
+      "file": "environment/app/fleetscale/allocator.py",
+      "description": "Compute the slow dock plan inside the write transaction",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: [BrokenBarrierError(), BrokenBarrierError()]",
+      "elapsed_sec": 4.558
+    },
+    {
+      "id": "MUT-11",
+      "milestone": "M3",
+      "file": "environment/app/fleetscale/allocator.py",
+      "description": "Do not re-check the reference inside the transaction",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: [IntegrityError('UNIQUE constraint failed: bay_reservations.ref'), IntegrityError('UNIQUE constraint failed: bay_reservations.ref'), {'bays': 1, 'plan': {'b",
+      "elapsed_sec": 4.101
+    },
+    {
+      "id": "MUT-12",
+      "milestone": "M3",
+      "file": "environment/app/fleetscale/allocator.py",
+      "description": "Give up on the first lock timeout without retrying",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "tests/test_outputs.py:657: AssertionError",
+      "elapsed_sec": 4.613
+    },
+    {
+      "id": "MUT-13",
+      "milestone": "M4",
+      "file": "environment/app/fleetscale/cache.py",
+      "description": "Enforce only the entry bound, not the byte bound",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: peak=26396653",
+      "elapsed_sec": 3.567
+    },
+    {
+      "id": "MUT-14",
+      "milestone": "M4",
+      "file": "environment/app/fleetscale/cache.py",
+      "description": "Evict in FIFO order instead of LRU",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert ['a'] == []",
+      "elapsed_sec": 2.705
+    },
+    {
+      "id": "MUT-15",
+      "milestone": "M4",
+      "file": "environment/app/fleetscale/cache.py",
+      "description": "Serve an entry whose age equals the TTL",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "tests/test_outputs.py:742: AssertionError",
+      "elapsed_sec": 2.68
+    },
+    {
+      "id": "MUT-16",
+      "milestone": "M4",
+      "file": "environment/app/fleetscale/cache.py",
+      "description": "Disable single-flight coalescing",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert (['cold', 'col..., 'cold', ...] == ['cold']",
+      "elapsed_sec": 4.168
+    },
+    {
+      "id": "MUT-17",
+      "milestone": "M5",
+      "file": "environment/app/fleetscale/importer.py",
+      "description": "Forget to subtract the old weight when a parcel is overwritten",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert {'H000': (25,...2': (28, 281)} == {'H000': (25,...02': (28, 56)}",
+      "elapsed_sec": 3.468
+    },
+    {
+      "id": "MUT-18",
+      "milestone": "M5",
+      "file": "environment/app/fleetscale/importer.py",
+      "description": "Materialise the whole manifest before the first commit",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert (60 == 60 and [0, 0, 0] == [0, 20, 40]",
+      "elapsed_sec": 2.685
+    },
+    {
+      "id": "MUT-19",
+      "milestone": "M5",
+      "file": "environment/app/fleetscale/importer.py",
+      "description": "Overwrite parcels that were already dispatched",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E           AssertionError: assert {'conflicts':...updated': 146} == {'conflicts':...'updated': 97}",
+      "elapsed_sec": 2.688
+    },
+    {
+      "id": "MUT-20",
+      "milestone": "M5",
+      "file": "environment/app/fleetscale/importer.py",
+      "description": "Commit the valid prefix of a chunk that contains a bad record",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "tests/test_outputs.py:985: AssertionError",
+      "elapsed_sec": 2.664
+    },
+    {
+      "id": "MUT-21",
+      "milestone": "M6",
+      "file": "environment/app/fleetscale/capacity.py",
+      "description": "Remove the token reserve that protects urgent tiers from STANDARD",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert (True, 200, '...TED', None, 0) == (False, 429, ...'TOKENS', 334)",
+      "elapsed_sec": 2.987
+    },
+    {
+      "id": "MUT-22",
+      "milestone": "M6",
+      "file": "environment/app/fleetscale/capacity.py",
+      "description": "Let non-EXPRESS traffic occupy the EXPRESS warehouse slots",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: assert [(True, 200, ...S', 750), ...] == [(False, 429,...S', 750), ...]",
+      "elapsed_sec": 2.787
+    },
+    {
+      "id": "MUT-23",
+      "milestone": "M6",
+      "file": "environment/app/fleetscale/engine.py",
+      "description": "Process the admitted queue in FIFO order",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "tests/test_outputs.py:1132: AssertionError",
+      "elapsed_sec": 3.86
+    },
+    {
+      "id": "MUT-24",
+      "milestone": "M6",
+      "file": "environment/app/fleetscale/engine.py",
+      "description": "Leave EXPRESS/PRIORITY lanes stale after a STANDARD fallback tariff is published",
+      "status": "KILLED",
+      "exit_code": 1,
+      "trigger": "E       AssertionError: STANDARD is the fallback of EXPRESS",
+      "elapsed_sec": 2.805
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "MUT-01",
+    "milestone": "M1",
+    "file": "environment/app/fleetscale/db.py",
+    "target": "    \"ix_tariffs_lane\": \"tariffs (origin_region, dest_region, tier, effective_from, id)\",\n",
+    "replacement": "",
+    "description": "Omit the tariff lane index (correlated lookups degrade to full scans)"
+  },
+  {
+    "id": "MUT-02",
+    "milestone": "M1",
+    "file": "environment/app/fleetscale/db.py",
+    "target": "conn.execute(\"PRAGMA journal_mode = WAL\")",
+    "replacement": "conn.execute(\"PRAGMA journal_mode = DELETE\")",
+    "description": "Keep the rollback journal instead of WAL"
+  },
+  {
+    "id": "MUT-03",
+    "milestone": "M1",
+    "file": "environment/app/fleetscale/repository.py",
+    "target": "ORDER BY t.effective_from DESC, t.id DESC LIMIT 1",
+    "replacement": "ORDER BY t.effective_from DESC, t.id LIMIT 1",
+    "description": "Pick the oldest id among tariff versions with the same effective minute"
+  },
+  {
+    "id": "MUT-04",
+    "milestone": "M1",
+    "file": "environment/app/fleetscale/repository.py",
+    "target": "LEFT JOIN warehouses d ON",
+    "replacement": "JOIN warehouses d ON",
+    "description": "Inner join drops parcels whose destination warehouse is missing"
+  },
+  {
+    "id": "MUT-05",
+    "milestone": "M2",
+    "file": "environment/app/fleetscale/matcher.py",
+    "target": "for gx in (cx - 1, cx, cx + 1):",
+    "replacement": "for gx in (cx, cx + 1):",
+    "description": "Skip the western neighbour cells of the spatial grid"
+  },
+  {
+    "id": "MUT-06",
+    "milestone": "M2",
+    "file": "environment/app/fleetscale/matcher.py",
+    "target": "for slot in range(first + 1, last + 1):",
+    "replacement": "for slot in range(first + 1, last):",
+    "description": "Miss vehicles whose shift starts in the parcel's last time slot"
+  },
+  {
+    "id": "MUT-07",
+    "milestone": "M2",
+    "file": "environment/app/fleetscale/matcher.py",
+    "target": "SLOT_MINUTES = 60",
+    "replacement": "SLOT_MINUTES = 100_000",
+    "description": "Collapse the time index so only spatial pruning remains"
+  },
+  {
+    "id": "MUT-08",
+    "milestone": "M2",
+    "file": "environment/app/fleetscale/matcher.py",
+    "target": "heapq.nsmallest(3, ranked)",
+    "replacement": "heapq.nsmallest(3, ranked, key=lambda r: (r[0], r[2]))",
+    "description": "Drop distance from the tie-break order"
+  },
+  {
+    "id": "MUT-09",
+    "milestone": "M3",
+    "file": "environment/app/fleetscale/allocator.py",
+    "target": "reserved_bays + ? <= dock_bays\"",
+    "replacement": "reserved_bays + ? <= dock_bays + 1\"",
+    "description": "Conditional claim allows one bay beyond physical capacity"
+  },
+  {
+    "id": "MUT-10",
+    "milestone": "M3",
+    "file": "environment/app/fleetscale/allocator.py",
+    "target": "            plan = self.plan_fn(warehouse_id, ref)\n\n            def claim(conn: sqlite3.Connection) -> dict:\n",
+    "replacement": "            def claim(conn: sqlite3.Connection) -> dict:\n                plan = self.plan_fn(warehouse_id, ref)\n",
+    "description": "Compute the slow dock plan inside the write transaction"
+  },
+  {
+    "id": "MUT-11",
+    "milestone": "M3",
+    "file": "environment/app/fleetscale/allocator.py",
+    "target": "known = self._existing(conn, ref)",
+    "replacement": "known = None",
+    "description": "Do not re-check the reference inside the transaction"
+  },
+  {
+    "id": "MUT-12",
+    "milestone": "M3",
+    "file": "environment/app/fleetscale/allocator.py",
+    "target": "if attempt >= self.max_retries:",
+    "replacement": "if True:",
+    "description": "Give up on the first lock timeout without retrying"
+  },
+  {
+    "id": "MUT-13",
+    "milestone": "M4",
+    "file": "environment/app/fleetscale/cache.py",
+    "target": "(len(self._entries) >= self.max_entries or self._bytes + size > self.max_bytes)",
+    "replacement": "(len(self._entries) >= self.max_entries)",
+    "description": "Enforce only the entry bound, not the byte bound"
+  },
+  {
+    "id": "MUT-14",
+    "milestone": "M4",
+    "file": "environment/app/fleetscale/cache.py",
+    "target": "self._entries.move_to_end(key)",
+    "replacement": "pass",
+    "description": "Evict in FIFO order instead of LRU"
+  },
+  {
+    "id": "MUT-15",
+    "milestone": "M4",
+    "file": "environment/app/fleetscale/cache.py",
+    "target": "if self.clock() < entry.expires_at:",
+    "replacement": "if self.clock() <= entry.expires_at:",
+    "description": "Serve an entry whose age equals the TTL"
+  },
+  {
+    "id": "MUT-16",
+    "milestone": "M4",
+    "file": "environment/app/fleetscale/cache.py",
+    "target": "leader = flight is None",
+    "replacement": "leader = True",
+    "description": "Disable single-flight coalescing"
+  },
+  {
+    "id": "MUT-17",
+    "milestone": "M5",
+    "file": "environment/app/fleetscale/importer.py",
+    "target": "rollup[previous[0]][1] -= previous[3]",
+    "replacement": "rollup[previous[0]][1] -= 0",
+    "description": "Forget to subtract the old weight when a parcel is overwritten"
+  },
+  {
+    "id": "MUT-18",
+    "milestone": "M5",
+    "file": "environment/app/fleetscale/importer.py",
+    "target": "source = iter(rows)",
+    "replacement": "source = iter(list(rows))",
+    "description": "Materialise the whole manifest before the first commit"
+  },
+  {
+    "id": "MUT-19",
+    "milestone": "M5",
+    "file": "environment/app/fleetscale/importer.py",
+    "target": "if code in locked:",
+    "replacement": "if code in locked and False:",
+    "description": "Overwrite parcels that were already dispatched"
+  },
+  {
+    "id": "MUT-20",
+    "milestone": "M5",
+    "file": "environment/app/fleetscale/importer.py",
+    "target": "                    break\n            else:\n",
+    "replacement": "                    chunk = chunk[:position]\n                    break\n            if chunk:\n",
+    "description": "Commit the valid prefix of a chunk that contains a bad record"
+  },
+  {
+    "id": "MUT-21",
+    "milestone": "M6",
+    "file": "environment/app/fleetscale/capacity.py",
+    "target": "\"STANDARD\": 50}",
+    "replacement": "\"STANDARD\": 0}",
+    "description": "Remove the token reserve that protects urgent tiers from STANDARD"
+  },
+  {
+    "id": "MUT-22",
+    "milestone": "M6",
+    "file": "environment/app/fleetscale/capacity.py",
+    "target": "(0 if tier == \"EXPRESS\" else self.express_slots)",
+    "replacement": "0",
+    "description": "Let non-EXPRESS traffic occupy the EXPRESS warehouse slots"
+  },
+  {
+    "id": "MUT-23",
+    "milestone": "M6",
+    "file": "environment/app/fleetscale/engine.py",
+    "target": "heapq.heappush(queue, (TIER_RANK[tier], at_ms, seq, dict(item)))",
+    "replacement": "heapq.heappush(queue, (0, at_ms, seq, dict(item)))",
+    "description": "Process the admitted queue in FIFO order"
+  },
+  {
+    "id": "MUT-24",
+    "milestone": "M6",
+    "file": "environment/app/fleetscale/engine.py",
+    "target": "and tier in (lane.tier, \"STANDARD\")",
+    "replacement": "and tier == lane.tier",
+    "description": "Leave EXPRESS/PRIORITY lanes stale after a STANDARD fallback tariff is published"
+  }
+]

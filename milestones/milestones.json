@@ -1,0 +1,124 @@
+{
+  "task_id": "fleetscale-logistics-perf-capacity-08025",
+  "title": "FleetScale Logistics Sorting & Route Matching: Performance and Capacity Engineering",
+  "total_estimated_human_hours": 10.0,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Set-Based Reads, Composite Indexes & In-Place WAL Migration",
+      "modules": [
+        "fleetscale/db.py",
+        "fleetscale/repository.py"
+      ],
+      "depends_on": [],
+      "estimated_human_hours": 1.5,
+      "checkpoint": "milestones/checkpoints/check_m1.py",
+      "checkpoint_script": "milestones/checkpoints/check_m1.py",
+      "key_invariants": [
+        "Constant SQL statement count per planning read, independent of rows and warehouses",
+        "No full scan of parcels, vehicles or tariffs; per-hub work independent of other hubs",
+        "Effective-dated tariff choice with STANDARD fallback and dangling destinations identical to v1",
+        "Idempotent in-place upgrade (user_version 2) that preserves every row"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Spatio-Temporal Index for Greedy Matching",
+      "modules": [
+        "fleetscale/matcher.py"
+      ],
+      "depends_on": [
+        "M1"
+      ],
+      "estimated_human_hours": 1.5,
+      "checkpoint": "milestones/checkpoints/check_m2.py",
+      "checkpoint_script": "milestones/checkpoints/check_m2.py",
+      "key_invariants": [
+        "Field-for-field identical assignments, alternates and unassigned order",
+        "comparisons <= 2% of P x V, near-linear growth at constant density",
+        "Grid and time-slot borders, zero radius and negative coordinates handled exactly"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Atomic Dock-Bay Allocation Under Hot-Hub Contention",
+      "modules": [
+        "fleetscale/allocator.py"
+      ],
+      "depends_on": [
+        "M1"
+      ],
+      "estimated_human_hours": 1.5,
+      "checkpoint": "milestones/checkpoints/check_m3.py",
+      "checkpoint_script": "milestones/checkpoints/check_m3.py",
+      "key_invariants": [
+        "Zero lock errors and zero oversubscribed bays across threads and allocator instances",
+        "Slow plan computation runs with neither database nor in-process locks held",
+        "Idempotent references; release returns bays exactly once; bounded lock waits"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Byte-Bounded LRU+TTL Cache with Single Flight",
+      "modules": [
+        "fleetscale/cache.py"
+      ],
+      "depends_on": [
+        "M1"
+      ],
+      "estimated_human_hours": 1.5,
+      "checkpoint": "milestones/checkpoints/check_m4.py",
+      "checkpoint_script": "milestones/checkpoints/check_m4.py",
+      "key_invariants": [
+        "Entry and byte bounds hold at all times; oversize values bypass the cache",
+        "One loader call per cold key; errors shared, never cached",
+        "Invalidation wins over loads already in flight"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Chunked Idempotent Manifest Import",
+      "modules": [
+        "fleetscale/importer.py"
+      ],
+      "depends_on": [
+        "M1",
+        "M3"
+      ],
+      "estimated_human_hours": 2.0,
+      "checkpoint": "milestones/checkpoints/check_m5.py",
+      "checkpoint_script": "milestones/checkpoints/check_m5.py",
+      "key_invariants": [
+        "Exactly one commit per valid chunk, streaming input, no write lock while reading the source",
+        "Upsert outcome equal to sequential row processing, including repeats inside a chunk",
+        "Delta rollup of warehouse counters without touching reserved_bays",
+        "A bad record rejects its own chunk and nothing else"
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "Priority Admission Control & Unified Capacity Budget",
+      "modules": [
+        "fleetscale/capacity.py",
+        "fleetscale/engine.py",
+        "fleetscale/cli.py"
+      ],
+      "depends_on": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "estimated_human_hours": 2.0,
+      "checkpoint": "milestones/checkpoints/check_m6.py",
+      "checkpoint_script": "milestones/checkpoints/check_m6.py",
+      "key_invariants": [
+        "EXPRESS SLA >= 99% under 3x overload; excess STANDARD shed as structured 429/SHED_CAPACITY",
+        "Exact integer token bucket with tier floors and per-warehouse slots; shed requests cost nothing",
+        "CapacityReport merges M1-M5 counters and names each breached budget",
+        "Tariff publication invalidates exactly the affected lanes"
+      ]
+    }
+  ]
+}

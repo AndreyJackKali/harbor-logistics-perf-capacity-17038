@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleetscale"
+version = "1.0.0"
+description = "Synthetic logistics sorting and route-matching engine (v1 baseline)"
+requires-python = ">=3.12"
+
+[project.scripts]
+fleetscale = "fleetscale.cli:main"
+
+[tool.setuptools]
+packages = ["fleetscale"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

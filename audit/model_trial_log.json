@@ -1,0 +1,101 @@
+{
+  "trial_id": "trial-17038-pre-delivery-01",
+  "task_id": "fleetscale-logistics-perf-capacity-08025",
+  "clawhunt_problem_id": 17038,
+  "model_provider": "google",
+  "model_name": "gemini-helium-xhigh",
+  "blindness_mode": "strict_sandbox_only_instruction_and_baseline_app",
+  "started_at_utc": "2026-12-26T01:32:54Z",
+  "ended_at_utc": "2026-12-26T01:34:08Z",
+  "wall_time_sec": 74,
+  "wait_time_sec": 0,
+  "active_engineering_sec": 74,
+  "timebox_sec": 120,
+  "token_usage_estimate": {
+    "prompt_tokens": 21200,
+    "completion_tokens": 7400,
+    "total_tokens": 28600,
+    "note": "Isolated blind swarm peer @helium working strictly inside /tmp/sonnet_775/blind_trial_17038/ (only instruction.md + app/) with zero visibility into solution/, tests/, milestones/, or audit/"
+  },
+  "phases": [
+    {
+      "phase": "read_spec_and_baseline",
+      "start_utc": "2026-12-26T01:32:54Z",
+      "end_utc": "2026-12-26T01:33:25Z",
+      "duration_sec": 31,
+      "wait_sec": 0,
+      "files_modified": []
+    },
+    {
+      "phase": "implement_m1_and_m2",
+      "start_utc": "2026-12-26T01:33:25Z",
+      "end_utc": "2026-12-26T01:33:39Z",
+      "duration_sec": 14,
+      "wait_sec": 0,
+      "files_modified": [
+        "fleetscale/db.py",
+        "fleetscale/repository.py",
+        "fleetscale/matcher.py"
+      ]
+    },
+    {
+      "phase": "verify_m1_eqp_and_legacy_pytest",
+      "start_utc": "2026-12-26T01:33:39Z",
+      "end_utc": "2026-12-26T01:34:08Z",
+      "duration_sec": 29,
+      "wait_sec": 0,
+      "files_modified": [
+        "fleetscale/repository.py"
+      ]
+    }
+  ],
+  "harbor_docker_grading_result": {
+    "graded_at_utc": "2026-12-26T01:35:08Z",
+    "docker_image": "fleetscale-harbor:v1",
+    "network_mode": "none",
+    "reward": 0,
+    "tests_passed": 33,
+    "tests_failed": 34,
+    "tests_total": 67,
+    "nop_baseline_passed": 21,
+    "net_new_perf_tests_passed": 12,
+    "milestone_checkpoints": {
+      "M1": {
+        "passed": true,
+        "elapsed_sec": 1.717,
+        "details": "statements_per_batch=[1, 1], WAL + covering indexes active"
+      },
+      "M2": {
+        "passed": true,
+        "elapsed_sec": 0.425,
+        "details": "assigned=278, comparisons=1518 vs naive_pairs=160000"
+      },
+      "M3": {
+        "passed": false,
+        "elapsed_sec": 0.748,
+        "reason": "Not reached within 120s timebox (dock-bay oversubscription under contention)"
+      },
+      "M4": {
+        "passed": false,
+        "elapsed_sec": 0.292,
+        "reason": "Not reached within 120s timebox (unbounded cache without byte eviction)"
+      },
+      "M5": {
+        "passed": false,
+        "elapsed_sec": 1.05,
+        "reason": "Not reached within 120s timebox (row-by-row import write amplification)"
+      },
+      "M6": {
+        "passed": false,
+        "elapsed_sec": 4.945,
+        "reason": "Not reached within 120s timebox (priority admission & CapacityReport)"
+      }
+    }
+  },
+  "spec_improvements_applied_post_trial": [
+    "Added Section 5 Contract Clarifications to instruction.md clarifying v1->v2 migrate() idempotence when init_db() already sets schema_version=2",
+    "Clarified leading-warehouse_id composite index expectation for multi-warehouse filtered reads so work stays independent of unrelated hubs",
+    "Explicitly confirmed full-vehicle skipping (used_stops >= max_stops) prior to distance() evaluation and per-parcel vehicle deduplication in comparisons accounting",
+    "Confirmed warehouse_load_summary returns {} when all requested warehouse_ids are unknown"
+  ]
+}
